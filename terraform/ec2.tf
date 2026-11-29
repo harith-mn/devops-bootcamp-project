@@ -20,6 +20,8 @@ resource "aws_instance" "my_server_1" {
   vpc_security_group_ids = [aws_security_group.my_public_sg.id]
   iam_instance_profile   = data.aws_iam_instance_profile.my_ssm_profile.name
 
+  user_data = templatefile("bootstrap-web-test.sh", {})
+
   tags = {
     Name = "web-server"
   }
