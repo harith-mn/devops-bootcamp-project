@@ -5,6 +5,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    local = {
+      source = "hashicorp/local"
+      version = "~> 2.9"
+    }
   }
   backend "s3" {
     bucket       = "devops-bootcamp-terraform-harith-mn"
