@@ -13,5 +13,9 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-# Ansible
+# Secrets and private keys
 *.ini
+# keys/
+# *.pem
+# *.key
+# id_ed25519*
