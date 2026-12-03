@@ -1,5 +1,5 @@
-output "cloud_init_log_check" {
-  value = "sudo tail -n 30 /var/log/cloud-init-output.log"
+output "ansible_controller_id" {
+  value = aws_instance.ansible_controller.id
 }
 
 output "ansible_controller_ssm" {

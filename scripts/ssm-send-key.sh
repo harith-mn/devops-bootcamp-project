@@ -1,22 +1,34 @@
 #!/bin/bash
-
 set -euo pipefail
 
-KEY_B64="$(terraform output -raw ans_private_key_b64)"
-EC2_ID="$(terraform output -raw ans_ctrl_instance_id)"
+EC2_ID="$(terraform -chdir=../terraform output -raw ansible_controller_id)"
+KEY_PATH="../tmp/id_ed25519"
 
-if [ -z "$KEY_B64" ] || [ -z "$EC2_ID" ]; then
-  echo "Error: missing ans_private_key_b64 or ans_ctrl_instance_id from terraform output" >&2
+if [ -z "$EC2_ID" ]; then
+  echo "Error: missing ansible_controller_id from terraform output" >&2
   exit 1
 fi
 
-aws ssm send-command \
+if [ -z "$KEY_PATH" ]; then
+  echo "Error: missing ssh private key on tmp/" >&2
+  exit 1
+fi
+
+KEY_B64=$(base64 -w 0 "$KEY_PATH")
+
+CMD_ID=$(aws ssm send-command \
   --instance-ids "${EC2_ID}" \
   --document-name "AWS-RunShellScript" \
-  --parameters "{\"commands\":[
+  --parameters "commands=[
+    \"cloud-init status --wait\",
     \"mkdir -p /home/ubuntu/.ssh\",
-    \"echo '${KEY_B64}' | base64 -d > /home/ubuntu/.ssh/id_ed25519\",
     \"chmod 700 /home/ubuntu/.ssh\",
+    \"echo '${KEY_B64}' | base64 -d > /home/ubuntu/.ssh/id_ed25519\",
     \"chmod 600 /home/ubuntu/.ssh/id_ed25519\",
     \"chown -R ubuntu:ubuntu /home/ubuntu/.ssh\"
-  ]}"
+  ]" \
+  --query "Command.CommandId" --output text)
+
+aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$EC2_ID"
+
+echo "SSH key successfully sent to ${EC2_ID}"
