@@ -16,7 +16,6 @@ terraform.rc
 # Secrets and private keys
 tmp/
 *.ini
-# keys/
-# *.pem
-# *.key
-# id_ed25519*
+*.pem
+*.key
+id_ed25519*
