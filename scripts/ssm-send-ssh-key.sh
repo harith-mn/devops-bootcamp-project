@@ -10,7 +10,7 @@ if [ -z "$EC2_ID" ]; then
 fi
 
 if [ -z "$KEY_PATH" ]; then
-  echo "Error: missing ssh private key on tmp/" >&2
+  echo "Error: missing ssh private key in tmp/" >&2
   exit 1
 fi
 
