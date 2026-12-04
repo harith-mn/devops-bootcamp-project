@@ -16,7 +16,7 @@ terraform {
   }
   backend "s3" {
     bucket       = "devops-bootcamp-terraform-harith-mn"
-    key          = "terraform.tfstate"
+    key          = "tfstate/terraform.tfstate"
     region       = "ap-southeast-1"
     use_lockfile = true
   }

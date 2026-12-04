@@ -35,10 +35,7 @@ resource "aws_instance" "ansible_controller" {
   iam_instance_profile   = data.aws_iam_instance_profile.my_ssm_profile.name
   key_name               = aws_key_pair.ansible_ssh_key_pub.key_name
 
-  user_data = templatefile("${path.module}/bootstrap-ans-controller.sh", {
-    target_user = "ubuntu"
-    # ssh_key = 
-  })
+  user_data = templatefile("${path.module}/scripts/bootstrap-ans-controller.sh", {})
   user_data_replace_on_change = true
 
   tags = {
