@@ -21,13 +21,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Build index.html from README.md
+        run: |
+          sudo apt-get update && sudo apt-get install -y pandoc
+          mkdir -p _site
+          pandoc README.md -s -o _site/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
