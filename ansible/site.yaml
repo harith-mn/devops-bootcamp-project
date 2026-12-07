@@ -1,0 +1,5 @@
+---
+- name: Deploy node exporter
+  ansible.builtin.import_playbook: deploy-exporter.yaml
+- name: Deploy monitoring stack
+  ansible.builtin.import_playbook: deploy-monitoring.yaml

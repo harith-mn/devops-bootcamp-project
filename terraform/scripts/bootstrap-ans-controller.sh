@@ -19,5 +19,5 @@ fi
 add-apt-repository --yes --update ppa:ansible/ansible
 apt install -y ansible
 
-# fetch ansible role (docker)
-ansible-galaxy role install geerlingguy.docker
+# get ansible roles (docker & prometheus node exporter)
+sudo -H -u ubuntu ansible-galaxy role install geerlingguy.docker geerlingguy.node_exporter

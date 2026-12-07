@@ -1,0 +1,6 @@
+---
+- name: Deploy node exporter
+  hosts: web
+  become: true
+  roles:
+    - geerlingguy.node_exporter
