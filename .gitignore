@@ -14,8 +14,11 @@ override.tf.json
 terraform.rc
 
 # Secrets and private keys
-tmp/
 *.ini
 *.pem
 *.key
 id_ed25519*
+
+# Local cache and temporary directories
+tmp/
+.ansible/
