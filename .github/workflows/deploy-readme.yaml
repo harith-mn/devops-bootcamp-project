@@ -3,13 +3,17 @@ name: Deploy README to Github Pages
 on:
   push:
     branches: [main]
-    paths: ['README.md']
+    paths: ['README.md', '.github/workflows/deploy-readme.yaml']
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
