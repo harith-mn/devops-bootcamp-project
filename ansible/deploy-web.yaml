@@ -1,13 +1,67 @@
-# ---
-# - name: Deploy web app
-#   hosts: web
-#   become: true
-#   vars:
-#     docker_users:
-#       - ubuntu
-#   roles:
-#     - role: geerlingguy.docker
+---
+- name: Deploy web
+  hosts: web
+  become: true
+  gather_facts: true
 
-#   tasks:
-#     - name: ...
-# docker pull image from ecr
+  vars:
+    aws_region: "ap-southeast-1"
+    aws_account_id: "408970286736"
+    ecr_registry: "{{ aws_account_id }}.dkr.ecr.{{ aws_region }}.amazonaws.com"
+    repository_name: "devops-bootcamp/final-project-harith-mn"
+    image_tag: "app"
+    container_name: "ship-app-prod"
+    docker_users:
+      - ubuntu
+
+  roles:
+    - role: geerlingguy.docker
+
+  tasks:
+    - name: Install curl and unzip
+      ansible.builtin.apt:
+        name:
+          - curl
+          - unzip
+        state: present
+        update_cache: true
+
+    - name: Install AWS CLI v2
+      ansible.builtin.shell:
+        cmd: |
+          set -e
+          curl -s "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip"
+          unzip -q -o /tmp/awscliv2.zip -d /tmp
+          /tmp/aws/install --update
+          rm -rf /tmp/aws /tmp/awscliv2.zip
+        creates: /usr/local/bin/aws
+
+    - name: Get ECR authorization password
+      ansible.builtin.command:
+        cmd: "aws ecr get-login-password --region {{ aws_region }}"
+      register: ecr_login
+      changed_when: false
+      no_log: true
+
+    - name: Log into Amazon ECR registry
+      community.docker.docker_login:
+        registry_url: "https://{{ ecr_registry }}"
+        username: AWS
+        password: "{{ ecr_login.stdout }}"
+        reauthorize: true
+
+    - name: Pull Docker image from ECR
+      community.docker.docker_image_pull:
+        name: "{{ ecr_registry }}/{{ repository_name }}"
+        tag: "{{ image_tag }}"
+        pull: always
+
+    - name: Run container bound to host Private IP
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ ecr_registry }}/{{ repository_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: always
+        recreate: true
+        ports:
+          - "{{ ansible_default_ipv4.address }}:80:80"

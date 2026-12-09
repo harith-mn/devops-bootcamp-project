@@ -21,3 +21,4 @@ apt install -y ansible
 
 # get ansible roles (docker & prometheus node exporter)
 sudo -H -u ubuntu ansible-galaxy role install geerlingguy.docker geerlingguy.node_exporter
+sudo -H -u ubuntu ansible-galaxy collection install community.docker
