@@ -1,0 +1,13 @@
+# ---
+# - name: Deploy web app
+#   hosts: web
+#   become: true
+#   vars:
+#     docker_users:
+#       - ubuntu
+#   roles:
+#     - role: geerlingguy.docker
+
+#   tasks:
+#     - name: ...
+# docker pull image from ecr

@@ -9,7 +9,7 @@ data "aws_ami" "my_ami" {
 }
 
 data "aws_iam_instance_profile" "my_ssm_profile" {
-  name = "EC2-SSM-Role"
+  name = "devops-bootcamp-project-ec2-ssm-s3-ecr-readonly"
 }
 
 resource "aws_instance" "web_server" {

@@ -3,4 +3,4 @@
   hosts: web
   become: true
   roles:
-    - geerlingguy.node_exporter
+    - role: geerlingguy.node_exporter
