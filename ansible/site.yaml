@@ -1,6 +1,6 @@
 ---
-# - name: Deploy web app
-#   ansible.builtin.import_playbook: deploy-web.yaml
+- name: Deploy web app
+  ansible.builtin.import_playbook: deploy-web.yaml
 - name: Deploy node exporter
   ansible.builtin.import_playbook: deploy-exporter.yaml
 - name: Deploy monitoring stack
