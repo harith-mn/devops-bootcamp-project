@@ -20,6 +20,12 @@ output "ansible_controller_id" {
   value = aws_instance.ansible_controller.id
 }
 
+variable "s3" {
+  description = "value"
+  type = string
+  default = "devops-bootcamp-terraform-harith-mn"
+}
+
 output "s3_bucket_name" {
   value = var.s3
 }
