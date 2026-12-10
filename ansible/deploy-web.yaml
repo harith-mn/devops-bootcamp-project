@@ -64,4 +64,4 @@
         restart_policy: always
         recreate: true
         ports:
-          - "{{ ansible_default_ipv4.address }}:80:80"
+          - "{{ ansible_facts['default_ipv4']['address'] }}:80:80"

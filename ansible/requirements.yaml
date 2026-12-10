@@ -1,0 +1,7 @@
+---
+roles:
+  - name: geerlingguy.docker
+  - name: geerlingguy.node_exporter
+
+collections:
+  - name: community.docker
