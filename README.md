@@ -83,10 +83,10 @@ internet; server-to-server SSH stays inside the VPC.
 
 2. **Build and push the app image to ECR**
 
-   Open an SSM session to the Ansible controller and copy the `app/` directory onto it (without
-   `.git`). Log in to ECR, then build, tag, and push the image as
-   `devops-bootcamp/final-project-harith-mn:app`. This is a manual step; the pipeline does not
-   build the app.
+   The app source is vendored in `app/` (cloned from [Infratify/ship](https://github.com/Infratify/ship)
+   and synced in without `.git`). From your workstation, build the image from `app/`, log in to ECR, then tag and push
+   it as `devops-bootcamp/final-project-harith-mn:app`. This is a manual step; the pipeline does
+   not build the app.
 
 3. **Bootstrap the Ansible controller**
 
