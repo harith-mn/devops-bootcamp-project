@@ -1,0 +1,172 @@
+<mxfile host="65bd71144e">
+    <diagram id="aws-arch" name="AWS Architecture">
+        <mxGraphModel dx="2121" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1960" pageHeight="1260" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="g_cloud" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" value="AWS Cloud" vertex="1">
+                    <mxGeometry height="1140" width="1240" x="240" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_region" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" value="Region ap-southeast-1 (Singapore)" vertex="1">
+                    <mxGeometry height="1080" width="1200" x="260" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_vpc" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" value="VPC devops-vpc · 10.0.0.0/24" vertex="1">
+                    <mxGeometry height="830" width="900" x="300" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_az" parent="1" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=0;fontColor=#147EBA;whiteSpace=wrap;html=1;align=center;" value="Availability Zone ap-southeast-1a" vertex="1">
+                    <mxGeometry height="760" width="840" x="330" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_pub" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" value="Public subnet devops-public-subnet · 10.0.0.0/25" vertex="1">
+                    <mxGeometry height="300" width="780" x="360" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_priv" parent="1" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" value="Private subnet devops-private-subnet · 10.0.0.128/25" vertex="1">
+                    <mxGeometry height="370" width="780" x="360" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_sg_pub" parent="1" style="fillColor=none;strokeColor=#DD3522;verticalAlign=top;fontStyle=0;fontColor=#DD3522;whiteSpace=wrap;html=1;dashed=1;fontSize=11;align=left;spacingLeft=6;" value="devops-public-sg" vertex="1">
+                    <mxGeometry height="110" width="300" x="520" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="g_sg_priv" parent="1" style="fillColor=none;strokeColor=#DD3522;verticalAlign=top;fontStyle=0;fontColor=#DD3522;whiteSpace=wrap;html=1;dashed=1;fontSize=11;align=left;spacingLeft=6;" value="devops-private-sg" vertex="1">
+                    <mxGeometry height="230" width="600" x="500" y="610" as="geometry"/>
+                </mxCell>
+                <mxCell id="rt_pub" parent="1" style="text;html=1;fontSize=10;fontColor=#248814;align=right;verticalAlign=middle;" value="Route table devops-public-route&lt;br&gt;0.0.0.0/0 → IGW" vertex="1">
+                    <mxGeometry height="34" width="230" x="900" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="rt_priv" parent="1" style="text;html=1;fontSize=10;fontColor=#147EBA;align=right;verticalAlign=middle;" value="Route table devops-private-route&lt;br&gt;0.0.0.0/0 → NAT gateway" vertex="1">
+                    <mxGeometry height="34" width="230" x="900" y="878" as="geometry"/>
+                </mxCell>
+                <mxCell id="users" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.users;" value="Users / Internet" vertex="1">
+                    <mxGeometry height="60" width="60" x="100" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="cf" parent="1" style="shape=image;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=#ffffff;imageAspect=1;aspect=fixed;fontSize=12;fontColor=#232F3E;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQwIDU4IDM3MCAxNTYiPjxwYXRoIGZpbGw9IiNGQkFENDEiIGQ9Ik0zMjguNiwxMjUuNmMtMC44LDAtMS41LDAuNi0xLjgsMS40bC00LjgsMTYuN2MtMi4xLDcuMi0xLjMsMTMuOCwyLjIsMTguNyBjMy4yLDQuNSw4LjYsNy4xLDE1LjEsNy40bDI2LjIsMS42YzAuOCwwLDEuNSwwLjQsMS45LDFjMC40LDAuNiwwLjUsMS41LDAuMywyLjJjLTAuNCwxLjItMS42LDIuMS0yLjksMi4ybC0yNy4zLDEuNiBjLTE0LjgsMC43LTMwLjcsMTIuNi0zNi4zLDI3LjJsLTIsNS4xYy0wLjQsMSwwLjMsMiwxLjQsMmg5My44YzEuMSwwLDIuMS0wLjcsMi40LTEuOGMxLjYtNS44LDIuNS0xMS45LDIuNS0xOC4yIGMwLTM3LTMwLjItNjcuMi02Ny4zLTY3LjJDMzMwLjksMTI1LjUsMzI5LjcsMTI1LjUsMzI4LjYsMTI1LjZ6Ii8+PHBhdGggZmlsbD0iI0Y2ODIxRiIgZD0iTTI5Mi44LDIwNC40YzIuMS03LjIsMS4zLTEzLjgtMi4yLTE4LjdjLTMuMi00LjUtOC42LTcuMS0xNS4xLTcuNGwtMTIzLjEtMS42IGMtMC44LDAtMS41LTAuNC0xLjktMXMtMC41LTEuNC0wLjMtMi4yYzAuNC0xLjIsMS42LTIuMSwyLjktMi4ybDEyNC4yLTEuNmMxNC43LTAuNywzMC43LTEyLjYsMzYuMy0yNy4ybDcuMS0xOC41IGMwLjMtMC44LDAuNC0xLjYsMC4yLTIuNGMtOC0zNi4yLTQwLjMtNjMuMi03OC45LTYzLjJjLTM1LjYsMC02NS44LDIzLTc2LjYsNTQuOWMtNy01LjItMTUuOS04LTI1LjUtNy4xIGMtMTcuMSwxLjctMzAuOCwxNS40LTMyLjUsMzIuNWMtMC40LDQuNC0wLjEsOC43LDAuOSwxMi43Yy0yNy45LDAuOC01MC4yLDIzLjYtNTAuMiw1MS43YzAsMi41LDAuMiw1LDAuNSw3LjUgYzAuMiwxLjIsMS4yLDIuMSwyLjQsMi4xaDIyNy4yYzEuMywwLDIuNS0wLjksMi45LTIuMkwyOTIuOCwyMDQuNHoiLz48L3N2Zz4=;" value="&lt;b&gt;Cloudflare&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;DNS + proxy · Tunnel&lt;br&gt;(not in Terraform)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="42" width="100" x="80" y="329" as="geometry"/>
+                </mxCell>
+                <mxCell id="operator" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.client;" value="Operator workstation&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;terraform · scripts/ssm-*.sh&lt;br&gt;docker build/push&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="60" width="60" x="60" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="igw" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.internet_gateway;" value="Internet gateway&lt;br&gt;devops-igw" vertex="1">
+                    <mxGeometry height="48" width="48" x="276" y="336" as="geometry"/>
+                </mxCell>
+                <mxCell id="eip_web" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.elastic_ip_address;" value="Elastic IP&lt;br&gt;(web)" vertex="1">
+                    <mxGeometry height="48" width="48" x="410" y="336" as="geometry"/>
+                </mxCell>
+                <mxCell id="nat" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=middle;labelPosition=left;verticalAlign=middle;align=right;spacingRight=4;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.nat_gateway;" value="NAT gateway&lt;br&gt;devops-ngw&lt;br&gt;(+ Elastic IP)" vertex="1">
+                    <mxGeometry height="60" width="60" x="1030" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="web" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.instance2;" value="&lt;b&gt;web-server&lt;/b&gt;&lt;br&gt;t3.micro · 10.0.0.5&lt;br&gt;App container (Nginx) :80&lt;br&gt;Node Exporter :9100" vertex="1">
+                    <mxGeometry height="60" width="60" x="540" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="ctrl" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.instance2;" value="&lt;b&gt;ansible-controller&lt;/b&gt;&lt;br&gt;t3.micro · 10.0.0.135&lt;br&gt;Ansible + AWS CLI (user_data)" vertex="1">
+                    <mxGeometry height="60" width="60" x="540" y="650" as="geometry"/>
+                </mxCell>
+                <mxCell id="mon" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.instance2;" value="&lt;b&gt;monitoring-server&lt;/b&gt;&lt;br&gt;t3.small · 10.0.0.136 · 20 GB gp3&lt;br&gt;Docker: Prometheus :9090&lt;br&gt;Grafana :3000 · cloudflared" vertex="1">
+                    <mxGeometry height="60" width="60" x="900" y="650" as="geometry"/>
+                </mxCell>
+                <mxCell id="ecr" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;" value="&lt;b&gt;Amazon ECR&lt;/b&gt;&lt;br&gt;devops-bootcamp/&lt;br&gt;final-project-harith-mn:app&lt;br&gt;&lt;i&gt;(pre-provisioned)&lt;/i&gt;" vertex="1">
+                    <mxGeometry height="60" width="60" x="1300" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="&lt;b&gt;Amazon S3&lt;/b&gt;&lt;br&gt;devops-bootcamp-terraform-harith-mn&lt;br&gt;tfstate (backend + lockfile)&lt;br&gt;ephemeral-runs/ (Ansible bundle)&lt;br&gt;&lt;i&gt;(pre-provisioned)&lt;/i&gt;" vertex="1">
+                    <mxGeometry height="60" width="60" x="420" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="ssm" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.systems_manager;" value="&lt;b&gt;AWS Systems Manager&lt;/b&gt;&lt;br&gt;Session Manager&lt;br&gt;Run Command" vertex="1">
+                    <mxGeometry height="60" width="60" x="640" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="iam" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" value="&lt;b&gt;IAM instance profile&lt;/b&gt;&lt;br&gt;devops-bootcamp-project-ec2-ssm-s3-ecr-readonly&lt;br&gt;attached to all 3 EC2 · &lt;i&gt;(pre-provisioned)&lt;/i&gt;" vertex="1">
+                    <mxGeometry height="60" width="60" x="900" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="kp" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.data_encryption_key;" value="&lt;b&gt;Key pair&lt;/b&gt;&lt;br&gt;ansible-ssh-key (ED25519)&lt;br&gt;generated by Terraform" vertex="1">
+                    <mxGeometry height="48" width="48" x="1250" y="1006" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_users_cf" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=2;fontSize=11;labelBackgroundColor=#ffffff;" target="cf" value="HTTPS 443">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_cf_igw" edge="1" parent="1" source="cf" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=2;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="igw" value="web.harithmdnasir.my&lt;br&gt;A record → EIP · HTTP :80">
+                    <mxGeometry relative="1" x="-0.1" y="20" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_igw_eip" edge="1" parent="1" source="igw" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=2;" target="eip_web">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_eip_web" edge="1" parent="1" source="eip_web" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=2;" target="web">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_web_ecr" edge="1" parent="1" source="web" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#ED7100;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ecr" value="docker pull app image (via IGW)">
+                    <mxGeometry relative="1" x="0.2" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="570" y="260"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_ctrl_web" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#147EBA;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="web" value="SSH 22&lt;br&gt;(Ansible deploy)">
+                    <mxGeometry relative="1" x="-0.35" as="geometry">
+                        <mxPoint x="-40" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_ctrl_mon" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#147EBA;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="mon" value="SSH 22 (Ansible deploy)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_mon_web" edge="1" parent="1" source="mon" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#E7157B;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="web" value="Prometheus scrape TCP 9100">
+                    <mxGeometry relative="1" x="0.1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="930" y="530"/>
+                            <mxPoint x="585" y="530"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_mon_nat" edge="1" parent="1" source="mon" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#8C4FFF;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="nat" value="egress 0.0.0.0/0&lt;br&gt;(all private hosts:&lt;br&gt;SSM, S3, ECR, apt)">
+                    <mxGeometry relative="1" x="0.35" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1060" y="680"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_tunnel" edge="1" parent="1" source="nat" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#F38020;strokeWidth=2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="cf" value="Cloudflare Tunnel (cloudflared, outbound 443 via NAT → IGW)&lt;br&gt;monitoring.harithmdnasir.my → Grafana :3000">
+                    <mxGeometry relative="1" x="0.1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1060" y="118"/>
+                            <mxPoint x="220" y="118"/>
+                            <mxPoint x="220" y="340"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_ctrl_s3" edge="1" parent="1" source="ctrl" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#7AA116;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s3" value="aws s3 cp&lt;br&gt;Ansible bundle&lt;br&gt;+ inventory.ini">
+                    <mxGeometry relative="1" x="0.2" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="450" y="680"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_ssm_ctrl" edge="1" parent="1" source="ssm" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#E7157B;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.83;entryDx=0;entryDy=0;" target="ctrl" value="Run Command:&lt;br&gt;push SSH key,&lt;br&gt;fetch Ansible files&lt;br&gt;Session Manager: all hosts">
+                    <mxGeometry relative="1" x="-0.25" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="685" y="700"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_op_s3" edge="1" parent="1" source="operator" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;" target="s3" value="tfstate · upload&lt;br&gt;Ansible bundle">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_op_ssm" edge="1" parent="1" source="operator" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="ssm" value="ssm send-command / start-session">
+                    <mxGeometry relative="1" x="0.1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="90" y="975"/>
+                            <mxPoint x="655" y="975"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_op_ecr" edge="1" parent="1" source="operator" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#ED7100;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;jumpStyle=arc;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ecr" value="docker build &amp;amp; push (app/)">
+                    <mxGeometry relative="1" x="-0.3" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="90" y="1210"/>
+                            <mxPoint x="1510" y="1210"/>
+                            <mxPoint x="1510" y="260"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="notes" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=top;fillColor=#F7F7F7;strokeColor=#AAB7B8;spacing=10;rounded=1;arcSize=3;" value="&lt;b&gt;Security groups&lt;/b&gt;&lt;br&gt;&lt;u&gt;devops-public-sg&lt;/u&gt; (web-server)&lt;br&gt;• in TCP 80 from 0.0.0.0/0&lt;br&gt;• in TCP 9100 from 10.0.0.136/32&lt;br&gt;• in TCP 22 from 10.0.0.0/24&lt;br&gt;• out all&lt;br&gt;&lt;u&gt;devops-private-sg&lt;/u&gt; (controller, monitoring)&lt;br&gt;• in TCP 22 from 10.0.0.0/24&lt;br&gt;• out all&lt;br&gt;&lt;br&gt;&lt;b&gt;Access&lt;/b&gt;&lt;br&gt;No inbound SSH from the internet; operators use SSM Session Manager (outbound 443 only).&lt;br&gt;&lt;br&gt;&lt;b&gt;Deploy flow&lt;/b&gt;&lt;br&gt;1. terraform apply (VPC, SGs, 3 EC2, EIPs, NAT, key pair, inventory.ini)&lt;br&gt;2. Build + push image to ECR&lt;br&gt;3. ssm-send-ssh-key.sh / ssm-send-ans-files.sh&lt;br&gt;4. ansible-playbook site.yaml on controller&lt;br&gt;5. Cloudflare A record + Tunnel (manual)&lt;br&gt;&lt;br&gt;&lt;b&gt;Not in Terraform&lt;/b&gt;&lt;br&gt;S3 bucket, ECR repo, IAM instance profile (pre-provisioned); Cloudflare DNS + Tunnel (manual).&lt;br&gt;&lt;br&gt;&lt;b&gt;CI/CD&lt;/b&gt;&lt;br&gt;GitHub Actions builds README → GitHub Pages (no AWS)." vertex="1">
+                    <mxGeometry height="560" width="360" x="1560" y="40" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
